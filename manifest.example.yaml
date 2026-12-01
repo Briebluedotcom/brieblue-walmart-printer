@@ -1,0 +1,36 @@
+# Filled manifest example — the actual Nov 30, 2026 test order.
+# The manifest is the contract between brieblue-price-card-maker (issues it)
+# and brieblue-walmart-printer (consumes it). See the printer repo's
+# manifest-spec.md for the format rules.
+event:
+  name: "SAMA Holiday Market — test order"
+  date: "2026-12-05"
+design:
+  version: "sama-v2"
+  locked: true            # printer refuses an unlocked design
+print:
+  size: "4x6"
+  finish: "matte"
+  service: "1 Hour Photo"
+pickup:
+  store_number: 2404
+  store_name: "San Antonio Supercenter #2404"
+  address: "8500 Jones Maltsberger Rd, San Antonio, TX 78216"
+items:
+  - file: "sama-v2-igqr-full.jpg"
+    label: "Full-page QR sign"
+    quantity: 2
+    unit_price: 0.18
+  - file: "sama-v2-8.jpg"
+    label: "$8 price card"
+    quantity: 1
+    unit_price: 0.18
+totals:
+  expected_subtotal: 0.54
+  max_total: 1.00         # hard cap — printer stops above this
+payment:
+  mode: "pay"             # "pay" under preapproval, or "verify" (stop for Ed)
+  method: "merchant_saved"  # card saved in the Walmart account
+verification:
+  store_must_match: true
+  report: [confirmation_number, total_charged, ready_time, in_purchase_history]
